@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Waystone &amp; Tablet Presets · Path of Exile 2 Trade</title>
+  <meta name="description" content="One-click Path of Exile 2 trade presets for Tier 15 Waystones and Precursor Tablets. Pick a league, pick a budget, open the official trade site with every filter applied.">
+  <meta name="theme-color" content="#FAF3F1">
+  <meta property="og:title" content="Waystone &amp; Tablet Presets · Path of Exile 2 Trade">
+  <meta property="og:description" content="One-click trade searches for Patch 1.0 Waystones and Precursor Tablets. Super cheap, regular and pumped &amp; juiced price bands.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23A65D5D'/%3E%3Cpath d='M16 5l8 4.6v10.8L16 26l-8-5.6V9.6L16 5z' fill='none' stroke='%23FFFCFA' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M16 11l3.6 2.2v5.6L16 21l-3.6-2.2v-5.6L16 11z' fill='%23F0DEDA'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to presets</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="Waystone and Tablet Presets home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+            <path d="M12 2.4 19.4 6.6v10.8L12 21.6 4.6 17.4V6.6L12 2.4Z"/>
+            <path d="M12 7.4 15.8 9.6v5.8L12 17.6 8.2 15.4V9.6L12 7.4Z" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Waystone <em>&amp;</em> Tablet</span>
+          <span class="brand-sub">Trade presets · PoE 2</span>
+        </span>
+      </a>
+
+      <div class="league-picker">
+        <label for="league-select">League</label>
+        <div class="select-wrap">
+          <select id="league-select" aria-describedby="league-hint"></select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">
+        <span>Path of Exile 2</span><span class="dot" aria-hidden="true"></span>
+        <span>Patch 1.0</span><span class="dot" aria-hidden="true"></span>
+        <span id="hero-league">Conquerors of Wraeclast</span>
+      </p>
+      <h1 id="hero-title">Stop rebuilding the same <span class="accent">trade searches.</span></h1>
+      <p class="lede">Pick a preset and the official trade site opens with every filter already filled in. No account, no extension, no bookmarks folder full of half-working links.</p>
+      <div class="hero-pills" aria-label="At a glance">
+        <span class="pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-12H12L13 2Z"/></svg>
+          Opens the official trade site
+        </span>
+        <span class="pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+          27 ready-made searches
+        </span>
+        <span class="pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 8.5 12 3l7 5.5M5 15.5 12 21l7-5.5"/></svg>
+          3 price bands per tablet
+        </span>
+      </div>
+    </section>
+
+    <section class="board" aria-label="Presets">
+      <div class="tabs" role="tablist" aria-label="Preset categories">
+        <button class="tab is-active" id="tab-waystones" type="button" role="tab" aria-selected="true" aria-controls="panel-waystones" data-tab="waystones">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.4 19.4 6.6v10.8L12 21.6 4.6 17.4V6.6L12 2.4Z"/><path d="M12 7.4 15.8 9.6v5.8L12 17.6 8.2 15.4V9.6L12 7.4Z" fill="currentColor" stroke="none"/></svg>
+          <span>Waystone</span>
+          <span class="tab-count" data-count="waystones">3</span>
+        </button>
+        <button class="tab" id="tab-tablets" type="button" role="tab" aria-selected="false" aria-controls="panel-tablets" data-tab="tablets" tabindex="-1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="12" height="17" rx="3"/><path d="M9 8.5h8.5a2.5 2.5 0 0 1 2.5 2.5v7a2.5 2.5 0 0 1-2.5 2.5H11"/><path d="m10 9.6 2.6 2.4L10 14.4 7.4 12 10 9.6Z" fill="currentColor" stroke="none"/></svg>
+          <span>Tablets</span>
+          <span class="tab-count" data-count="tablets">24</span>
+        </button>
+        <span class="tab-note" id="league-hint">Links follow the league picker above.</span>
+      </div>
+
+      <div class="panel" id="panel-waystones" role="tabpanel" aria-labelledby="tab-waystones" tabindex="0"></div>
+      <div class="panel" id="panel-tablets" role="tabpanel" aria-labelledby="tab-tablets" tabindex="0" hidden></div>
+    </section>
+
+    <section class="how" aria-labelledby="how-title">
+      <div>
+        <h2 id="how-title">How it works</h2>
+        <p class="small">Every button is a plain link to pathofexile.com/trade2 with the query baked into the URL.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num" aria-hidden="true">1</span>
+          <h3>Pick your league</h3>
+          <p>Conquerors of Wraeclast, HC Conquerors of Wraeclast, Standard or Hardcore. Every preset link is rebuilt for your choice.</p>
+        </div>
+        <div class="step">
+          <span class="step-num" aria-hidden="true">2</span>
+          <h3>Choose a preset &amp; price band</h3>
+          <p>Green is super cheap, gold is regular, ember is pumped &amp; juiced. Each line lists the exact mods required.</p>
+        </div>
+        <div class="step">
+          <span class="step-num" aria-hidden="true">3</span>
+          <h3>Trade on the official site</h3>
+          <p>The search opens in a new tab, cheapest first, with everything applied. Whisper or buy out as usual.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-meta">
+        Unofficial fan tool. Not affiliated with Grinding Gear Games. All searches open
+        <a href="https://www.pathofexile.com/trade2" target="_blank" rel="noopener noreferrer">pathofexile.com/trade2</a>.
+      </p>
+      <p class="footer-meta">
+        Price bands are Exalted-Orb-equivalent filters and drift with the league economy.
+        Last reviewed <span id="last-reviewed">23 Dec 2026</span> for Patch 1.0.
+      </p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">These presets build trade links in your browser, so JavaScript needs to be enabled.</div>
+  </noscript>
+
+  <script src="presets.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
