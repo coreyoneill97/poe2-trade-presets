@@ -40,6 +40,12 @@ All three require **Tier 15, Rare, 0 revives** (at least six modifiers) and use 
 
 The first filter is Exalted-Orb-equivalent; the chaos tiers are priced in Chaos Orbs via the trade site's currency-specific price filter.
 
+All three tiers also exclude these map modifiers through a `not` stat group:
+
+- `-(3–10)% maximum Player Resistances`
+- `(20–40)% less Recovery Rate of Life and Energy Shield`
+- `Players and their Minions deal no damage for 3 out of every 10 seconds`
+
 ### Tablet presets
 
 Each card lists the exact stats it requires. The tiers escalate in both roll thresholds and price:
@@ -83,7 +89,7 @@ Everything you would normally edit lives in `presets.js`.
 - **New stat or changed stat ID:** update `MODS`. IDs come from `https://www.pathofexile.com/api/trade2/data/stats` (groups: `explicit.stat_*` in this project). The official `/api/trade2/data/filters` lists item categories, rarities, Endgame Filters and price currencies.
 - **Different roll thresholds:** edit the `mods` array on a tablet tier. `{ key: 'rarity', min: 10 }` becomes `{"id": "...", "value": {"min": 10}}`; omitting `min` makes it a presence-only filter. Presence-only works for stats whose text has no `#` (for example Abyss rewards or extra favour rerolls); stats with a `#` need a value — that is why `randomMod` uses `min: 1`.
 - **Price bands:** edit `BANDS`. A band needs `id`, `name`, `short` (label on the button), `long` (screen-reader copy), and `min`/`max` in Exalted-equivalent. To give one tablet its own bands, add a `bands: { cheap: {...}, regular: {...}, juiced: {...} }` object to that tablet entry; it overrides `BANDS` for that tablet only.
-- **Waystone tiers:** edit `WAYSTONES[0].tiers` and the `waystoneQuery(price, bonus, iir, pack)` calls in `presets.js`. `price` is the trade price-filter object (omit `option` for Exalted-equivalent, or use `{ option: 'chaos', min, max }`); `bonus` is Waystone Drop Chance (`map_bonus`), `iir` is Waystone item rarity (`map_iir`) and `pack` is Waystone Pack Size (`map_packsize`). All three tiers share Tier 15, Rare and `map_revives: { max: 0 }`.
+- **Waystone tiers:** edit `WAYSTONES[0].tiers` and the `waystoneQuery(price, bonus, iir, pack)` calls in `presets.js`. `price` is the trade price-filter object (omit `option` for Exalted-equivalent, or use `{ option: 'chaos', min, max }`); `bonus` is Waystone Drop Chance (`map_bonus`), `iir` is Waystone item rarity (`map_iir`) and `pack` is Waystone Pack Size (`map_packsize`). All three tiers share Tier 15, Rare, `map_revives: { max: 0 }` and the avoided mods in `WAYSTONE_EXCLUDES` (added as a `type: 'not'` stat group).
 - **Prices drift:** after a week or two of a league, rebase the bands against the current Divine/Exalted ratio. The layout reflows automatically when labels get longer.
 
 No code changes are needed in `app.js` when adding a tier or changing thresholds. If you add or remove presets, also update the two initial tab counts in `index.html` (the rendered counts and card grids come from `presets.js`).
@@ -101,9 +107,9 @@ Live listing counts from the validation run (22–23 Dec 2026; these move consta
 
 | Preset | Price band | Listings |
 | --- | --- | ---: |
-| T15 Waystone · Super cheap (≤ 15 ex) | ≤ 15 ex | 2,964 |
-| T15 Waystone · Regular (5–10 chaos) | 5–10 chaos | 1,782 |
-| T15 Waystone · Pumped & juiced (20+ chaos) | 20+ chaos | 216 |
+| T15 Waystone · Super cheap (≤ 15 ex) | ≤ 15 ex | 793 |
+| T15 Waystone · Regular (5–10 chaos) | 5–10 chaos | 581 |
+| T15 Waystone · Pumped & juiced (20+ chaos) | 20+ chaos | 35 |
 | Abyss Tablet · Super cheap | ≤ 20 ex | 28 |
 | Abyss Tablet · Regular | 20–240 ex | 148 |
 | Abyss Tablet · Pumped & juiced | 1+ div | 15 |
@@ -129,7 +135,7 @@ Live listing counts from the validation run (22–23 Dec 2026; these move consta
 | Temple Tablet · Regular | 20–240 ex | 73 |
 | Temple Tablet · Pumped & juiced | 1+ div | 8 |
 
-Spot checks on fetched listings confirmed the right modifiers appear: the Irradiated juiced query returns tablets with the extra random modifier (min 1) plus rarity/effectiveness, and Ritual regular and juiced results carried the listed omen chance, rarity and extra favour rerolls (the juiced samples had three rerolls).
+Spot checks on fetched listings confirmed the right modifiers appear: the Irradiated juiced query returns tablets with the extra random modifier (min 1) plus rarity/effectiveness, and Ritual regular and juiced results carried the listed omen chance, rarity and extra favour rerolls (the juiced samples had three rerolls). Waystone exclusions were checked against live counts and by fetching 10 listings per tier: none of the three avoided modifiers appeared (793 / 581 / 35 listings at check time).
 <!-- RESULTS:END -->
 
 ## Credits and notes

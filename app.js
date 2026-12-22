@@ -176,6 +176,9 @@
       var tiers = ws.tiers.map(function (tier) {
         return tierAnchor('waystone-' + tier.band, tier, describeTier(ws.name + ', Tier 15, rare, 0 revives', tier));
       }).join('');
+      var excludes = ws.excludes.map(function (ex) {
+        return '<span class="exclude-item">' + esc(ex.label) + '</span>';
+      }).join('');
 
       return '' +
         '<article class="waystone-card" style="--accent:' + esc(ws.accent) + '" aria-labelledby="waystone-' + esc(ws.id) + '">' +
@@ -185,6 +188,7 @@
             '<div class="base-recipe" role="group" aria-label="Included in every option">' + chips + '</div>' +
           '</header>' +
           '<div class="tier-list">' + tiers + '</div>' +
+          '<p class="waystone-excludes"><span class="exclude-label">Excludes</span>' + excludes + '</p>' +
         '</article>';
     }).join('');
   }

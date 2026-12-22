@@ -130,12 +130,25 @@
    * map_filters are the trade site's Endgame Filters (aggregated from the
    * Waystone's own mods). map_revives: {max: 0} selects 6+ modifier rares.
    * ------------------------------------------------------------------ */
+  var WAYSTONE_EXCLUDES = [
+    { id: 'explicit.stat_3376488707', label: '-(3–10)% maximum Player Resistances' },
+    { id: 'explicit.stat_4181072906', label: '(20–40)% less Recovery Rate of Life and Energy Shield' },
+    { id: 'explicit.stat_2408625104', label: 'No damage for 3 out of every 10 seconds' }
+  ];
+
   function waystoneQuery(price, bonus, iir, pack) {
     return {
       query: {
         status: { option: 'available' },
         type: 'Waystone (Tier 15)',
-        stats: [{ type: 'and', filters: [] }],
+        stats: [
+          { type: 'and', filters: [], disabled: false },
+          {
+            type: 'not',
+            filters: WAYSTONE_EXCLUDES.map(function (ex) { return { id: ex.id, disabled: false }; }),
+            disabled: false
+          }
+        ],
         filters: {
           type_filters: {
             filters: {
@@ -450,6 +463,7 @@
       title: ws.title,
       description: ws.description,
       base: ws.base,
+      excludes: WAYSTONE_EXCLUDES,
       tip: ws.tip,
       tiers: tiers
     };
