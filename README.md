@@ -1,5 +1,7 @@
 # Waystone & Tablet Presets
 
+**Live site:** https://coreyoneill97.github.io/poe2-trade-presets/
+
 One-click trade-search presets for **Path of Exile 2, patch 1.0 (Conquerors of Wraeclast)**. Pick a league, pick a preset, and the official trade site opens in a new tab with every filter already applied.
 
 Static HTML, CSS and vanilla JavaScript. No build step, no dependencies, no backend, no accounts, no tracking.
