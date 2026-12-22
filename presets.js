@@ -164,7 +164,8 @@
   var WAYSTONES = [
     {
       id: 't15-waystones',
-      name: 'T15 Waystone',
+      name: 'T15 Waystones',
+      accent: '#e8ebef',
       kicker: 'Atlas runners',
       title: 'Three T15 Waystone budgets',
       description: 'Six-mod atlas-completion Waystones at three price points. Each tier raises the Waystone Drop Chance, item rarity and pack size you get for your currency.',
@@ -204,7 +205,7 @@
       name: 'Abyss Tablet',
       type: 'Abyss Tablet',
       icon: 'abyss',
-      accent: '#A65D5D',
+      accent: '#9fb6bf',
       baseEffect: 'Adds Abysses to a Map',
       blurb: 'Pits twice as likely to have rewards is the money suffix. Pair it with rarity and effectiveness; add extra Abysses for the juiced roll.',
       tiers: [
@@ -227,7 +228,7 @@
       name: 'Breach Tablet',
       type: 'Breach Tablet',
       icon: 'breach',
-      accent: '#432F30',
+      accent: '#e7c9c4',
       baseEffect: 'Adds an Otherworldly Breach to a Map',
       blurb: 'Hiveblood quantity is the headline suffix. Stack it with clean rarity / effectiveness prefixes and Breach pack size for more monsters per breach.',
       tiers: [
@@ -250,7 +251,7 @@
       name: 'Delirium Tablet',
       type: 'Delirium Tablet',
       icon: 'delirium',
-      accent: '#79605E',
+      accent: '#c6b3c8',
       baseEffect: 'Adds a Mirror of Delirium to a Map',
       blurb: 'More rare monsters and higher monster rarity are the core prefixes. Delirium tablets cost more at the base, so the cheap and regular bands sit higher; the juiced tier demands top-tier pack size, monster rarity and rare monsters.',
       bands: {
@@ -277,7 +278,7 @@
       name: 'Expedition Tablet',
       type: 'Expedition Tablet',
       icon: 'expedition',
-      accent: '#A65D5D',
+      accent: '#d8c8ad',
       baseEffect: 'Adds a Kalguuran Expedition to a Map',
       blurb: 'Logbook quantity from Runic Monsters is the reliable payout. Verisium Runic-modifier chance is the high-end chase; item rarity and effectiveness juice the rest.',
       tiers: [
@@ -300,7 +301,7 @@
       name: 'Irradiated Tablet',
       type: 'Irradiated Tablet',
       icon: 'irradiated',
-      accent: '#432F30',
+      accent: '#e3d8a4',
       baseEffect: 'Adds Irradiated to a Map (+1 area level)',
       blurb: 'The generic all-rounder. Item rarity and monster effectiveness are the dependable prefixes; an additional random modifier is the expensive jackpot suffix.',
       tiers: [
@@ -323,7 +324,7 @@
       name: 'Overseer Tablet',
       type: 'Overseer Tablet',
       icon: 'overseer',
-      accent: '#432F30',
+      accent: '#c2cbd8',
       baseEffect: 'Empowers the Map Boss of a Map',
       blurb: 'Boss loot is the point. Stack boss item rarity (and quantity on the juiced tier) with item rarity and monster effectiveness.',
       tiers: [
@@ -346,7 +347,7 @@
       name: 'Ritual Tablet',
       type: 'Ritual Tablet',
       icon: 'ritual',
-      accent: '#A65D5D',
+      accent: '#dba8a8',
       baseEffect: 'Adds Ritual Altars to a Map',
       blurb: 'Extra favour rerolls are the heart of Ritual farming. Cheap starts with omen chance and rarity, regular tightens both, and the juiced tier buys extra rerolls with 60%+ omen chance.',
       bands: {
@@ -373,7 +374,7 @@
       name: 'Temple Tablet',
       type: 'Temple Tablet',
       icon: 'temple',
-      accent: '#79605E',
+      accent: '#a9c4b5',
       baseEffect: 'Adds Vaal Beacons to a Map',
       blurb: 'Extra crystal chance is the premium Vaal Beacon suffix. Extra packs and pack size supply the monsters and chests; item rarity and effectiveness round it out.',
       tiers: [
@@ -444,6 +445,7 @@
     return {
       id: ws.id,
       name: ws.name,
+      accent: ws.accent,
       kicker: ws.kicker,
       title: ws.title,
       description: ws.description,

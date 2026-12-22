@@ -70,10 +70,10 @@ All of these use the trade site's Exalted-Orb-equivalent filter. At review time 
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Page shell, tabs, how-it-works and footer. |
-| `styles.css` | All styling: warm light palette (`#FAF3F1` / `#FFFCFA` / `#F0DEDA` / `#A65D5D` / `#D8AAA4` / `#432F30` / `#79605E`), system Arial typography, responsive down to 320 px. |
+| `index.html` | Page shell, hero, tabs and footer. |
+| `styles.css` | Dark grey theme (near-black surfaces, silver text), Arial typography, chunky mechanic icon tiles, grey hover glow on tier buttons, responsive down to 320 px. |
 | `presets.js` | Leagues, price bands, stat IDs, every preset query (3 waystone tiers + 24 tablet tiers) and `tradeUrl()`. |
-| `app.js` | Renders the cards, builds links for the selected league, handles tabs/league/toast. |
+| `app.js` | Renders the cards, chunky inline SVG icons for the Waystone and 8 mechanics, builds links for the selected league, handles tabs/league/toast. |
 
 ## Tuning and maintenance
 
@@ -86,7 +86,7 @@ Everything you would normally edit lives in `presets.js`.
 - **Waystone tiers:** edit `WAYSTONES[0].tiers` and the `waystoneQuery(price, bonus, iir, pack)` calls in `presets.js`. `price` is the trade price-filter object (omit `option` for Exalted-equivalent, or use `{ option: 'chaos', min, max }`); `bonus` is Waystone Drop Chance (`map_bonus`), `iir` is Waystone item rarity (`map_iir`) and `pack` is Waystone Pack Size (`map_packsize`). All three tiers share Tier 15, Rare and `map_revives: { max: 0 }`.
 - **Prices drift:** after a week or two of a league, rebase the bands against the current Divine/Exalted ratio. The layout reflows automatically when labels get longer.
 
-No code changes are needed in `app.js` when adding a tier or changing thresholds. If you add or remove presets, also update the static counts in the hero pill and `data-count` spans in `index.html` (the tab counts and card grids themselves are generated from `presets.js`).
+No code changes are needed in `app.js` when adding a tier or changing thresholds. If you add or remove presets, also update the two initial tab counts in `index.html` (the rendered counts and card grids come from `presets.js`).
 
 ## How it was checked
 

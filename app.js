@@ -13,15 +13,79 @@
   var toastTimer = null;
 
   var ICON = {
-    arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>',
-    abyss: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8.7"/><circle cx="12" cy="12" r="5.2"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>',
-    breach: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.3c1.1 3.8 2.6 5.5 6.4 7.4-3.8 1.9-5.3 3.6-6.4 7.4-1.1-3.8-2.6-5.5-6.4-7.4 3.8-1.9 5.3-3.6 6.4-7.4Z"/><path d="M12 17.2v3.1M8.3 18.6 6.8 20.1M15.7 18.6l1.5 1.5"/></svg>',
-    delirium: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12c0-1.7 2.4-2 3.2-.4 1 2.2-.7 4.6-3 4.6-3 0-5.2-2.8-4.6-5.8.7-3.8 4.6-6.2 8.4-5.2 4.5 1.2 7 6 5.5 10.4-1.6 4.6-6.8 7.2-11.5 5.5"/></svg>',
-    expedition: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.7"/><path d="m15.9 8.1-2.2 5.6-5.6 2.2 2.2-5.6 5.6-2.2Z"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg>',
-    irradiated: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.7"/><path d="M12 2.4v2.9M12 18.7v2.9M2.4 12h2.9M18.7 12h2.9M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1"/></svg>',
-    overseer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 17.6 2.6 7.7l5.1 3.6L12 3.9l4.3 7.4 5.1-3.6-.6 9.9H3.2Z"/><path d="M4.3 20.7h15.4"/></svg>',
-    ritual: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7c2.2 2.6 3.7 4.7 3.7 7.1 0 2.2-1.6 4-3.7 4s-3.7-1.8-3.7-4c0-1.3.6-2.5 1.5-3.7.4 1 .9 1.6 1.6 2.2.2-2 .4-3.7.6-5.6Z"/><path d="M12 13.8v4.5M5 18.3h14M7.2 21.3h9.6"/></svg>',
-    temple: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7 21.2 19.3H2.8L12 2.7Z"/><path d="M8.2 10.2h7.6M5.5 14.7h13M10.4 19.3v-2.8a1.6 1.6 0 0 1 3.2 0v2.8"/></svg>'
+    arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>',
+
+    waystone: '<svg viewBox="0 0 64 64" fill="none" stroke="#0a0b0d" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">' +
+      '<path d="M32 5 54 17v28L32 59 10 45V17L32 5Z" fill="currentColor"/>' +
+      '<path d="M10 45 32 33l22 12-22 14-22-14Z" fill="#7f8691"/>' +
+      '<path d="M10 17 32 29v4L10 45V17Z" fill="#ffffff" fill-opacity=".24" stroke="none"/>' +
+      '<path d="M32 17 43 23v12l-11 6-11-6V23l11-6Z" fill="#24282f"/>' +
+      '<path d="M32 23 37 26v6l-5 3-5-3v-6l5-3Z" fill="#f4f6f8" stroke="none"/>' +
+      '</svg>',
+
+    abyss: '<svg viewBox="0 0 64 64" fill="none" stroke="#0a0b0d" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">' +
+      '<ellipse cx="32" cy="38" rx="25" ry="16" fill="#7f8691"/>' +
+      '<ellipse cx="32" cy="35" rx="18" ry="11.5" fill="#2a2e35"/>' +
+      '<ellipse cx="32" cy="34" rx="11" ry="7" fill="#0c0d0f" stroke="none"/>' +
+      '<path d="M14 31c3-9 10-14 18-14s15 5 18 14" stroke="currentColor" stroke-width="5"/>' +
+      '<path d="M20 26c2-3 5-5 9-6" stroke="#ffffff" stroke-width="3" stroke-opacity=".85"/>' +
+      '<path d="M18 48c4 2.5 9 4 14 4s10-1.5 14-4" stroke="#ffffff" stroke-width="3" stroke-opacity=".35"/>' +
+      '</svg>',
+
+    breach: '<svg viewBox="0 0 64 64" fill="none" stroke="#0a0b0d" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">' +
+      '<path d="M32 4c3 8 8 12 14 16-4 1-7 3-8.5 6 2.5 3 3.5 7 3 11 4.5-3 7.5-7 9.5-13 7 7 8 18 2 26-5.5 7.5-15 10.5-24 8.5C18.5 56.5 11 49 10.5 39c-.4-7 2.5-12.5 8-16.5 1 5 3 8.5 6.5 11-1.5-10-1-19 7-29.5Z" fill="currentColor"/>' +
+      '<path d="M32 25c4.5 5.5 6.5 10 6 14.5-.4 4-2.6 6.7-6.3 8.5-3.4-1.8-5.4-4.5-5.7-8.2-.4-4.5 1.9-9 6-14.8Z" fill="#ffffff" stroke="none"/>' +
+      '<path d="M21 42c1.5 4 4 6.8 7.5 8.2" stroke="#0a0b0d" stroke-width="2.6" stroke-opacity=".35"/>' +
+      '</svg>',
+
+    delirium: '<svg viewBox="0 0 64 64" fill="none" stroke-linecap="round" aria-hidden="true">' +
+      '<path d="M32 9c13 0 23 10 23 22 0 12-9 22-21 22-11 0-19-8-19-18 0-9 7-16 15-16 7 0 13 5 13 12 0 6-4 10-10 10-4 0-7-3-7-7 0-3 2-6 6-7" stroke="#0a0b0d" stroke-width="12"/>' +
+      '<path d="M32 9c13 0 23 10 23 22 0 12-9 22-21 22-11 0-19-8-19-18 0-9 7-16 15-16 7 0 13 5 13 12 0 6-4 10-10 10-4 0-7-3-7-7 0-3 2-6 6-7" stroke="currentColor" stroke-width="5.5"/>' +
+      '<circle cx="32" cy="34" r="2.6" fill="#ffffff" stroke="none"/>' +
+      '</svg>',
+
+    expedition: '<svg viewBox="0 0 64 64" fill="none" stroke="#0a0b0d" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">' +
+      '<circle cx="32" cy="32" r="25" fill="currentColor"/>' +
+      '<circle cx="32" cy="32" r="17" fill="#262a31"/>' +
+      '<path d="M32 12 39 27l-7 4-7-4 7-15Z" fill="#ffffff"/>' +
+      '<path d="M32 52 25 37l7-4 7 4-7 15Z" fill="#7f8691"/>' +
+      '<circle cx="32" cy="32" r="3.6" fill="#0a0b0d" stroke="none"/>' +
+      '<path d="M14 18c3-4 7-7 12-8" stroke="#ffffff" stroke-width="3.2" stroke-opacity=".85"/>' +
+      '</svg>',
+
+    irradiated: '<svg viewBox="0 0 64 64" fill="none" stroke-linecap="round" aria-hidden="true">' +
+      '<path d="M32 5v9M32 50v9M5 32h9M50 32h9M13 13l6.4 6.4M44.6 44.6 51 51M51 13l-6.4 6.4M19.4 44.6 13 51" stroke="#0a0b0d" stroke-width="11"/>' +
+      '<path d="M32 5v9M32 50v9M5 32h9M50 32h9M13 13l6.4 6.4M44.6 44.6 51 51M51 13l-6.4 6.4M19.4 44.6 13 51" stroke="currentColor" stroke-width="5.5"/>' +
+      '<circle cx="32" cy="32" r="13.5" fill="currentColor" stroke="#0a0b0d" stroke-width="3.4"/>' +
+      '<circle cx="27" cy="27" r="4" fill="#ffffff" stroke="none" opacity=".85"/>' +
+      '</svg>',
+
+    overseer: '<svg viewBox="0 0 64 64" fill="none" stroke="#0a0b0d" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">' +
+      '<path d="M8 47 5 17l14 11L32 7l13 21 14-11-3 30H8Z" fill="currentColor"/>' +
+      '<path d="M9 40h46v9H9z" fill="#7f8691"/>' +
+      '<circle cx="32" cy="26" r="3.8" fill="#24282f" stroke="none"/>' +
+      '<circle cx="18" cy="34" r="3" fill="#24282f" stroke="none"/>' +
+      '<circle cx="46" cy="34" r="3" fill="#24282f" stroke="none"/>' +
+      '<path d="M12 23l7 5" stroke="#ffffff" stroke-width="3" stroke-opacity=".8"/>' +
+      '</svg>',
+
+    ritual: '<svg viewBox="0 0 64 64" fill="none" stroke="#0a0b0d" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">' +
+      '<path d="M32 5c5.5 6 9.5 10.5 9.5 15.5 0 5-4.2 8.5-9.5 8.5s-9.5-3.5-9.5-8.5C22.5 15.5 26.5 11 32 5Z" fill="currentColor"/>' +
+      '<path d="M32 14c2.6 3 4.2 5.2 4.2 7.6 0 2.3-1.8 3.9-4.2 3.9s-4.2-1.6-4.2-3.9c0-2.4 1.6-4.6 4.2-7.6Z" fill="#ffffff" stroke="none" opacity=".9"/>' +
+      '<path d="M32 29v5" stroke-width="3.2"/>' +
+      '<path d="M22 34c0-1.7 1.3-3 3-3h14c1.7 0 3 1.3 3 3v16H22V34Z" fill="#8d949e"/>' +
+      '<path d="M22 38c2.2 1 3.2 3 3.2 6.2M42 37v6" stroke="#ffffff" stroke-width="2.8" stroke-opacity=".65"/>' +
+      '<path d="M15 50h34v6c0 1.7-1.3 3-3 3H18c-1.7 0-3-1.3-3-3v-6Z" fill="currentColor"/>' +
+      '</svg>',
+
+    temple: '<svg viewBox="0 0 64 64" fill="none" stroke="#0a0b0d" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">' +
+      '<path d="M26 9h12l7 12H19l7-12Z" fill="currentColor"/>' +
+      '<path d="M17 25h30l6 11H11l6-11Z" fill="currentColor"/>' +
+      '<path d="M8 40h48l4 14H4l4-14Z" fill="#7f8691"/>' +
+      '<path d="M27 54V47c0-3 2-5 5-5s5 2 5 5v7H27Z" fill="#0a0b0d" stroke="none"/>' +
+      '<path d="M14 46h8M42 46h8" stroke="#ffffff" stroke-width="2.8" stroke-opacity=".55"/>' +
+      '<path d="M25 13h8" stroke="#ffffff" stroke-width="2.8" stroke-opacity=".7"/>' +
+      '</svg>'
   };
 
   function esc(value) {
@@ -94,7 +158,6 @@
         '<span class="tier-body">' +
           '<span class="tier-head">' +
             '<span class="tier-name">' + esc(tier.name) + '</span>' +
-            '<span class="tier-focus">' + esc(tier.focus) + '</span>' +
             '<span class="tier-price">' + esc(tier.priceLabel) + '</span>' +
           '</span>' +
           '<span class="tier-mods">' + esc(tier.summary.join(' · ')) + '</span>' +
@@ -115,24 +178,13 @@
       }).join('');
 
       return '' +
-        '<article class="waystone-card" aria-labelledby="waystone-' + esc(ws.id) + '">' +
-          '<div class="waystone-main">' +
-            '<p class="kicker">' + esc(ws.kicker) + '</p>' +
-            '<h2 id="waystone-' + esc(ws.id) + '">' + esc(ws.title) + '</h2>' +
-            '<p>' + esc(ws.description) + '</p>' +
-            '<div class="base-recipe" aria-label="Included in every option">' +
-              '<span class="base-label">Every option</span>' + chips +
-            '</div>' +
-            '<p class="tip"><strong>Why these filters</strong>' + esc(ws.tip) + '</p>' +
-          '</div>' +
-          '<div class="waystone-options">' +
-            '<div class="options-head">' +
-              '<span class="recipe-title">Choose your roll</span>' +
-              '<span class="options-note">Cheapest first</span>' +
-            '</div>' +
-            '<div class="tier-list">' + tiers + '</div>' +
-            '<p class="micro">Links open the official trade site in a new tab.</p>' +
-          '</div>' +
+        '<article class="waystone-card" style="--accent:' + esc(ws.accent) + '" aria-labelledby="waystone-' + esc(ws.id) + '">' +
+          '<header class="waystone-head">' +
+            '<span class="tablet-icon tablet-icon--waystone" aria-hidden="true">' + ICON.waystone + '</span>' +
+            '<h2 id="waystone-' + esc(ws.id) + '">' + esc(ws.name) + '</h2>' +
+            '<div class="base-recipe" role="group" aria-label="Included in every option">' + chips + '</div>' +
+          '</header>' +
+          '<div class="tier-list">' + tiers + '</div>' +
         '</article>';
     }).join('');
   }
@@ -156,7 +208,6 @@
               '<p>' + esc(tablet.baseEffect) + '</p>' +
             '</div>' +
           '</header>' +
-          '<p class="tablet-blurb">' + esc(tablet.blurb) + '</p>' +
           '<div class="tier-list">' + tiers + '</div>' +
         '</article>';
     }).join('');
