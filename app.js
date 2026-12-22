@@ -179,6 +179,16 @@
       var excludes = ws.excludes.map(function (ex) {
         return '<span class="exclude-item">' + esc(ex.label) + '</span>';
       }).join('');
+      var regexCards = ws.tiers.map(function (tier) {
+        return '' +
+          '<div class="regex-card">' +
+            '<div class="regex-meta">' +
+              '<span class="regex-tier">' + esc(tier.name) + '</span>' +
+              '<button class="copy-btn" type="button" data-band="' + esc(tier.band) + '" aria-label="Copy ' + esc(tier.name) + ' stash regex">Copy</button>' +
+            '</div>' +
+            '<code class="regex-code" aria-label="' + esc(tier.name) + ' stash regex">' + esc(tier.stashRegex) + '</code>' +
+          '</div>';
+      }).join('');
 
       return '' +
         '<article class="waystone-card" style="--accent:' + esc(ws.accent) + '" aria-labelledby="waystone-' + esc(ws.id) + '">' +
@@ -189,6 +199,13 @@
           '</header>' +
           '<div class="tier-list">' + tiers + '</div>' +
           '<p class="waystone-excludes"><span class="exclude-label">Excludes</span>' + excludes + '</p>' +
+          '<section class="stash-regex" aria-label="Stash search regex">' +
+            '<div class="regex-head">' +
+              '<span class="regex-title">Stash regex</span>' +
+              '<span class="regex-hint">Paste into a stash search · English client</span>' +
+            '</div>' +
+            '<div class="regex-grid">' + regexCards + '</div>' +
+          '</section>' +
         '</article>';
     }).join('');
   }
@@ -278,6 +295,50 @@
     }, 2600);
   }
 
+  /* ------------------------------------------------------------------ copy */
+
+  function copyText(text, button, message) {
+    function finish(ok) {
+      if (!ok) {
+        showToast('Could not copy automatically — select the regex and copy it.');
+        return;
+      }
+      showToast(message);
+      var previous = button.textContent;
+      button.textContent = 'Copied';
+      button.classList.add('is-copied');
+      window.setTimeout(function () {
+        button.textContent = previous;
+        button.classList.remove('is-copied');
+      }, 1600);
+    }
+
+    function fallback() {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.top = '0';
+      area.style.left = '-9999px';
+      document.body.appendChild(area);
+      area.select();
+      var ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (err) {
+        ok = false;
+      }
+      document.body.removeChild(area);
+      finish(ok);
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { finish(true); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
   /* ------------------------------------------------------------------ init */
 
   function init() {
@@ -300,6 +361,23 @@
       renderPresets();
       var league = DATA.leagues.filter(function (l) { return l.id === next; })[0];
       showToast('All links now point to ' + (league ? league.label : next) + '.');
+    });
+
+    panels.waystones.addEventListener('click', function (event) {
+      var button = event.target && event.target.closest ? event.target.closest('.copy-btn') : null;
+      if (!button) return;
+      var band = button.getAttribute('data-band');
+      var tier = null;
+      DATA.waystones.some(function (ws) {
+        return ws.tiers.some(function (t) {
+          if (t.band === band) {
+            tier = t;
+            return true;
+          }
+          return false;
+        });
+      });
+      if (tier) copyText(tier.stashRegex, button, tier.name + ' stash regex copied.');
     });
 
     tabs.forEach(function (tab, index) {

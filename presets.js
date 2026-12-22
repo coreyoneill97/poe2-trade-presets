@@ -101,13 +101,17 @@
   function tabletQuery(type, rarity, statsWants, band) {
     return {
       query: {
-        status: { option: 'available' },
+        status: { option: 'securable' },
         type: type,
         stats: [{
           type: 'and',
           filters: statsWants.map(function (want) {
             return statFilter(MODS[want.key], want.min);
-          })
+          }).concat([{
+            id: 'pseudo.pseudo_number_of_uses_remaining',
+            value: { min: 10 },
+            disabled: false
+          }])
         }],
         filters: {
           type_filters: {
@@ -136,10 +140,23 @@
     { id: 'explicit.stat_2408625104', label: 'No damage for 3 out of every 10 seconds' }
   ];
 
+  /* Stash-search regex (English client, PoE 2 syntax):
+     - quoted blocks separated by spaces are ANDed
+     - | inside quotes is OR; a leading ! excludes the item when it matches
+     - ".*" lets the value sit anywhere after the label (e.g. ": +90% (augmented)")
+     - the last block hides the three avoided mods above. */
+  function waystoneStashRegex(drop, iir, pack) {
+    return '"Waystone \\(Tier 15\\)" "Revives Available: 0" ' +
+      '"waystone drop chance:.*' + drop + '%" ' +
+      '"item rarity:.*' + iir + '%" ' +
+      '"pack size:.*' + pack + '%" ' +
+      '"!imum p|less r|no dama"';
+  }
+
   function waystoneQuery(price, bonus, iir, pack) {
     return {
       query: {
-        status: { option: 'available' },
+        status: { option: 'securable' },
         type: 'Waystone (Tier 15)',
         stats: [
           { type: 'and', filters: [], disabled: false },
@@ -189,18 +206,21 @@
           band: 'cheap', focus: 'Atlas starter',
           priceLabel: '≤ 15 ex', priceLong: 'up to 15 Exalted',
           summary: ['Waystone Drop Chance 90%+', 'Item Rarity 40%+', 'Pack Size 18%+'],
+          stashRegex: waystoneStashRegex('([9]\\d|[1-9]\\d\\d)', '([4-9]\\d|[1-9]\\d\\d)', '(1[89]|[2-9]\\d|[1-9]\\d\\d)'),
           query: waystoneQuery({ max: 15 }, 90, 40, 18)
         },
         {
           band: 'regular', focus: 'Stronger rolls',
           priceLabel: '5–10 chaos', priceLong: '5–10 Chaos Orbs',
           summary: ['Waystone Drop Chance 100%+', 'Item Rarity 45%+', 'Pack Size 20%+'],
+          stashRegex: waystoneStashRegex('[1-9]\\d\\d', '(4[5-9]|[5-9]\\d|[1-9]\\d\\d)', '([2-9]\\d|[1-9]\\d\\d)'),
           query: waystoneQuery({ option: 'chaos', min: 5, max: 10 }, 100, 45, 20)
         },
         {
           band: 'juiced', focus: 'High-roll chase',
           priceLabel: '20+ chaos', priceLong: '20 or more Chaos Orbs',
           summary: ['Waystone Drop Chance 130%+', 'Item Rarity 50%+', 'Pack Size 22%+'],
+          stashRegex: waystoneStashRegex('(1[3-9]\\d|[2-9]\\d\\d)', '([5-9]\\d|[1-9]\\d\\d)', '(2[2-9]|[3-9]\\d|[1-9]\\d\\d)'),
           query: waystoneQuery({ option: 'chaos', min: 20 }, 130, 50, 22)
         }
       ]
@@ -221,6 +241,9 @@
       accent: '#9fb6bf',
       baseEffect: 'Adds Abysses to a Map',
       blurb: 'Pits twice as likely to have rewards is the money suffix. Pair it with rarity and effectiveness; add extra Abysses for the juiced roll.',
+      bands: {
+        cheap: { id: 'cheap', name: 'Super cheap', short: '≤ 50 ex', long: 'up to 50 Exalted (≈ 0.17 div)', max: 50 }
+      },
       tiers: [
         {
           band: 'cheap', rarity: 'nonunique', focus: 'Budget starter',
@@ -268,7 +291,7 @@
       baseEffect: 'Adds a Mirror of Delirium to a Map',
       blurb: 'More rare monsters and higher monster rarity are the core prefixes. Delirium tablets cost more at the base, so the cheap and regular bands sit higher; the juiced tier demands top-tier pack size, monster rarity and rare monsters.',
       bands: {
-        cheap: { id: 'cheap', name: 'Super cheap', short: '≤ 180 ex', long: 'up to 180 Exalted (≈ 0.6 div)', max: 180 },
+        cheap: { id: 'cheap', name: 'Super cheap', short: '≤ 240 ex', long: 'up to 240 Exalted (≈ 0.8 div)', max: 240 },
         regular: { id: 'regular', name: 'Regular', short: '240–600 ex', long: '240–600 Exalted (≈ 0.8–2 div)', min: 240, max: 600 }
       },
       tiers: [
@@ -317,10 +340,13 @@
       accent: '#e3d8a4',
       baseEffect: 'Adds Irradiated to a Map (+1 area level)',
       blurb: 'The generic all-rounder. Item rarity and monster effectiveness are the dependable prefixes; an additional random modifier is the expensive jackpot suffix.',
+      bands: {
+        cheap: { id: 'cheap', name: 'Super cheap', short: '≤ 50 ex', long: 'up to 50 Exalted (≈ 0.17 div)', max: 50 }
+      },
       tiers: [
         {
           band: 'cheap', rarity: 'nonunique', focus: 'Budget starter',
-          mods: [{ key: 'rarity', min: 8 }, { key: 'effective', min: 10 }]
+          mods: [{ key: 'rarity', min: 8 }]
         },
         {
           band: 'regular', rarity: 'rare', focus: 'Everyday all-rounder',
@@ -364,7 +390,7 @@
       baseEffect: 'Adds Ritual Altars to a Map',
       blurb: 'Extra favour rerolls are the heart of Ritual farming. Cheap starts with omen chance and rarity, regular tightens both, and the juiced tier buys extra rerolls with 60%+ omen chance.',
       bands: {
-        cheap: { id: 'cheap', name: 'Super cheap', short: '≤ 40 ex', long: 'up to 40 Exalted (≈ 0.13 div)', max: 40 },
+        cheap: { id: 'cheap', name: 'Super cheap', short: '≤ 100 ex', long: 'up to 100 Exalted (≈ 0.34 div)', max: 100 },
         regular: { id: 'regular', name: 'Regular', short: '20–600 ex', long: '20–600 Exalted (≈ 0.07–2 div)', min: 20, max: 600 }
       },
       tiers: [
@@ -452,6 +478,7 @@
         priceLabel: raw.priceLabel,
         priceLong: raw.priceLong,
         summary: raw.summary,
+        stashRegex: raw.stashRegex,
         query: raw.query
       };
     });

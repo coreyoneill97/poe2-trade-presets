@@ -557,6 +557,137 @@ main {
   color: #5f656e;
 }
 
+/* Stash regex (bulk buying) */
+
+.stash-regex {
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.regex-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  margin-bottom: 10px;
+}
+
+.regex-title {
+  color: #edf0f4;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.regex-hint {
+  color: var(--faint);
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.regex-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.regex-card {
+  min-width: 0;
+  padding: 10px 11px 11px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--regular);
+  border-radius: 10px;
+  background: linear-gradient(180deg, #1b1e24 0%, #15171b 100%);
+}
+
+.regex-card:nth-child(1) {
+  border-left-color: var(--cheap);
+}
+
+.regex-card:nth-child(2) {
+  border-left-color: var(--regular);
+}
+
+.regex-card:nth-child(3) {
+  border-left-color: var(--juiced);
+}
+
+.regex-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+
+.regex-tier {
+  color: #d7dce3;
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.copy-btn {
+  flex: 0 0 auto;
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  color: #f2f4f7;
+  background: #30353e;
+  font-family: var(--font);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.copy-btn:hover {
+  border-color: transparent;
+  color: #0d0e10;
+  background: #f1f3f6;
+  box-shadow: 0 0 18px rgba(200, 208, 222, 0.3);
+}
+
+.copy-btn:active {
+  transform: translateY(1px);
+}
+
+.copy-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.copy-btn.is-copied {
+  border-color: transparent;
+  color: #0d0e10;
+  background: #f1f3f6;
+  box-shadow: 0 0 18px rgba(200, 208, 222, 0.3);
+}
+
+.regex-code {
+  display: block;
+  color: #c1c8d2;
+  font-family: "Cascadia Mono", "Cascadia Code", Consolas, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.72rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  cursor: text;
+  -webkit-user-select: all;
+  user-select: all;
+}
+
 /* --------------------------------------------------------------------------
    Tier buttons
    -------------------------------------------------------------------------- */
@@ -894,6 +1025,10 @@ main {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .regex-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .hero {
     padding-top: 28px;
   }
@@ -982,6 +1117,15 @@ main {
   .base-recipe {
     flex: 1 1 100%;
     margin-left: 0;
+  }
+
+  .stash-regex {
+    padding: 12px 10px;
+    margin-top: 14px;
+  }
+
+  .regex-grid {
+    gap: 8px;
   }
 
   .tablet-card {
